@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Research Blog</title>
+  <link rel="icon" href="images/icn.png" type="image/png" />
+  <style>
+    :root {
+      --bg1: #0b0f19;
+      --bg2: #111827;
+      --bg3: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --brand: #3b82f6;
+      --brand-2: #8b5cf6;
+      --ring: rgba(59,130,246,.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, sans-serif;
+      background: linear-gradient(to bottom right, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text);
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: linear-gradient(180deg, rgba(15,21,48,.85), rgba(15,21,48,.65));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px; font-weight: 700;
+    }
+    .logo-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: conic-gradient(from 210deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12), 0 6px 30px -12px var(--ring);
+    }
+    nav a { color: var(--text); opacity: .85; padding: 8px 10px; border-radius: 8px; margin-left: 12px; }
+    nav a:hover { background: rgba(255,255,255,.06); opacity: 1; text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 42px 0 18px; text-align: left; }
+    .hero h1 {
+      margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.1;
+    }
+    .hero p { margin: 12px 0 0; color: var(--muted); }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; }
+    @media (min-width: 800px){ .controls { flex-direction: row; justify-content: space-between; align-items: center; } }
+    .search { position: relative; flex: 1; }
+    .search input {
+      width: 100%; padding: 12px 14px 12px 40px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(15,21,48,.75); color: var(--text);
+      outline: none; transition: box-shadow .2s, border-color .2s;
+    }
+    .search input:focus { box-shadow: 0 0 0 4px var(--ring); border-color: var(--brand); }
+    .search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: .7; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      appearance: none; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04);
+      color: var(--text); padding: 8px 12px; border-radius: 999px; cursor: pointer;
+      transition: .2s; font-weight: 600; font-size: 14px;
+    }
+    .chip[aria-pressed="true"] { background: linear-gradient(90deg, rgba(59,130,246,.25), rgba(139,92,246,.25)); border-color: var(--brand); }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 18px 0 30px; }
+    @media (min-width: 700px){ .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px){ .grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      display: flex; flex-direction: column; gap: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 16px;
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -18px var(--ring); }
+    .card h3 { margin: 2px 0 0; font-size: 18px; line-height: 1.25; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tag { padding: 2px 8px; border-radius: 999px; background: rgba(59,130,246,.18); color: #dbe6ff; border: 1px solid rgba(59,130,246,.35); }
+    .desc { color: #d5daf3; opacity: .9; margin: 4px 0 0; }
+    .read { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 26px 0 50px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      <span>AI Research Blog</span>
+    </div>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Digestible write-ups on AI research, with code, visuals, and takeaways.</h1>
+      <p>Use the search and filters to browse posts. We kept only two categories (employer-friendly): <strong>Machine Learning</strong> and <strong>Deep Learning</strong>.</p>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="Blog controls">
+      <div class="search">
+        <label class="visually-hidden" for="search">Search posts</label>
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.3-4.3m1.3-5.2a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search titles, methods, datasets…" autocomplete="off" />
+      </div>
+      <div class="filters" role="group" aria-label="Category filters">
+        <button class="chip" data-cat="Machine Learning" aria-pressed="true">Machine Learning</button>
+        <button class="chip" data-cat="Latest AI" aria-pressed="true">Latest AI</button>
+        <button class="chip" data-cat="Deep Learning" aria-pressed="true">Deep Learning</button>
+      </div>
+    </section>
+
+    <!-- Grid of posts -->
+    <section class="grid" id="grid" aria-live="polite" aria-busy="false"></section>
+
+    <!-- Pagination -->
+    <nav id="pager" aria-label="Pagination" style="display:flex; gap:10px; justify-content:center; padding-bottom:24px">
+      <button id="prev" class="chip" disabled>Prev</button>
+      <span id="pageLabel" style="align-self:center; color: var(--muted);">Page 1</span>
+      <button id="next" class="chip">Next</button>
+    </nav>
+  </main>
+
+  <footer class="container">
+    <div>© <span id="year"></span> by <strong> Anthony Atallah</strong>. All rights reserved.</div>
+    <div style="margin-top:6px">This site summarizes AI papers in plain language with implementation notes and links.</div>
+  </footer>
+
+  <script>
+    // ---- Mock Post Data ----
+    const POSTS = [
+      {
+        title: "Transformers in Vision",
+        summary: "Exploring how attention mechanisms power vision models.",
+        category: "Deep Learning",
+        date: "2025-09-10",
+        readTime: 6,
+        href: "#",
+        tags: ["transformers", "vision"]
+      },
+      {
+        title: "Efficient Fine-Tuning",
+        summary: "Methods like LoRA make large models cheaper to adapt.",
+        category: "Machine Learning",
+        date: "2025-09-07",
+        readTime: 4,
+        href: "#",
+        tags: ["fine-tuning", "lora"]
+      },
+      {
+        title: "Latest Advances in RLHF",
+        summary: "How reinforcement learning with human feedback is evolving.",
+        category: "Latest AI",
+        date: "2025-09-01",
+        readTime: 5,
+        href: "#",
+        tags: ["rlhf", "alignment"]
+      }
+    ];
+
+    // ---- State ----
+    const state = {
+      query: "",
+      cats: new Set(["Machine Learning", "Deep Learning", "Latest AI"]),
+      page: 1,
+      perPage: 6,
+    };
+
+    // ---- DOM ----
+    const $grid = document.getElementById('grid');
+    const $search = document.getElementById('search');
+    const $chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+    const $pager = document.getElementById('pager');
+    const $prev = document.getElementById('prev');
+    const $next = document.getElementById('next');
+    const $pageLabel = document.getElementById('pageLabel');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Helpers ----
+    const fmtDate = (iso) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+
+    function filterPosts() {
+      const q = state.query.trim().toLowerCase();
+      return POSTS.filter(p => state.cats.has(p.category))
+                  .filter(p => !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q))
+                  .sort((a,b) => new Date(b.date) - new Date(a.date));
+    }
+
+    function render() {
+      const items = filterPosts();
+      const totalPages = Math.max(1, Math.ceil(items.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const pageItems = items.slice(start, start + state.perPage);
+
+      $grid.setAttribute('aria-busy', 'true');
+      $grid.innerHTML = pageItems.map(cardHTML).join('');
+      $grid.setAttribute('aria-busy', 'false');
+
+      $prev.disabled = state.page === 1;
+      $next.disabled = state.page === totalPages;
+      $pageLabel.textContent = `Page ${state.page} / ${totalPages}`;
+      $pager.style.display = totalPages > 1 ? 'flex' : 'none';
+    }
+
+    function cardHTML(p) {
+      return `
+        <article class="card">
+          <div class="meta"><span class="tag">${p.category}</span><span>•</span><time datetime="${p.date}">${fmtDate(p.date)}</time><span>•</span><span>${p.readTime} min read</span></div>
+          <h3><a href="${p.href}">${escapeHtml(p.title)}</a></h3>
+          <p class="desc">${escapeHtml(p.summary)}</p>
+          <a class="read" href="${p.href}">Read →</a>
+        </article>`;
+    }
+
+    function escapeHtml(s){ return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // ---- Events ----
+    $search.addEventListener('input', (e) => { state.query = e.target.value; state.page = 1; render(); });
+    $chips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        const next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(next));
+        if (next) state.cats.add(cat); else state.cats.delete(cat);
+        state.page = 1; render();
+      });
+    });
+    $prev.addEventListener('click', () => { if(state.page>1){ state.page--; render(); } });
+    $next.addEventListener('click', () => { state.page++; render(); });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
